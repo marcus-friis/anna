@@ -66,17 +66,78 @@ function reveal() {
   $('h1').focus({ preventScroll: true });
 }
 
-$('#open').addEventListener('click', async e => {
-  e.target.disabled = true;
+const globe = $('#globe');
+const needed = 10; // number of shakes before the gift opens
+let shakes = 0, lastShake = 0, opened = false;
+
+function shake() {
+  const now = Date.now();
+  if (opened || now - lastShake < 120) return;
+  if (now - lastShake > 2000) shakes = 0; // start over after a long pause
+  lastShake = now;
+  wild = Math.min(1, wild + .35);
+  navigator.vibrate?.(30);
+  if (!calm) globe.animate({ rotate: ['0deg', shakes % 2 ? '7deg' : '-7deg', '0deg'] }, 220);
+  if (++shakes >= needed) openGift();
+}
+
+// 1. Shaking the phone
+let last;
+function motion(e) {
+  const a = e.accelerationIncludingGravity;
+  if (!a || a.x === null) return;
+  if (last && Math.abs(a.x - last.x) + Math.abs(a.y - last.y) + Math.abs(a.z - last.z) > 14) shake();
+  last = { x: a.x, y: a.y, z: a.z };
+}
+
+// iPhones only allow motion access after a tap
+if (window.DeviceMotionEvent?.requestPermission) {
+  const allow = $('#allow');
+  allow.hidden = false;
+  allow.addEventListener('click', async () => {
+    const answer = await DeviceMotionEvent.requestPermission().catch(() => 'denied');
+    allow.hidden = true;
+    if (answer === 'granted') addEventListener('devicemotion', motion);
+    else $('#hint p').textContent = 'Træk snekuglen frem og tilbage';
+  });
+} else {
+  addEventListener('devicemotion', motion);
+}
+
+// 2. Fallback: drag the globe back and forth
+let drag;
+globe.addEventListener('pointerdown', e => {
+  globe.setPointerCapture(e.pointerId);
+  drag = { start: e.clientX, turn: e.clientX, dir: 0 };
+});
+globe.addEventListener('pointermove', e => {
+  if (!drag || opened) return;
+  const x = e.clientX;
+  globe.style.translate = `${Math.max(-60, Math.min(60, x - drag.start))}px`;
+  if (drag.dir && (x - drag.turn) * drag.dir > 0) drag.turn = x; // still moving the same way
+  else if (Math.abs(x - drag.turn) > 25) {
+    drag.dir = Math.sign(x - drag.turn);
+    drag.turn = x;
+    shake();
+  }
+});
+function release() { drag = null; globe.style.translate = ''; }
+globe.addEventListener('pointerup', release);
+globe.addEventListener('pointercancel', release);
+
+// Keyboard
+globe.addEventListener('keydown', e => { if (e.key === 'Enter') openGift(); });
+
+async function openGift() {
+  if (opened) return;
+  opened = true;
+  removeEventListener('devicemotion', motion);
+  release();
   if (calm) return reveal();
 
-  const globe = $('#globe');
-  globe.classList.add('shake');
   wild = 1;
-  await wait(1400);
-  globe.classList.remove('shake');
-  e.target.style.visibility = 'hidden';
-
+  $('#hint').style.visibility = 'hidden';
+  await wait(700);
   // Move the glass to the middle of the screen and grow it past the edges
   const box = globe.getBoundingClientRect();
   const dx = innerWidth / 2 - (box.left + box.width / 2);
@@ -96,4 +157,4 @@ $('#open').addEventListener('click', async e => {
   reveal();
   await veil.animate({ opacity: [1, 0] }, { duration: 900, fill: 'forwards' }).finished;
   veil.remove();
-});
+}

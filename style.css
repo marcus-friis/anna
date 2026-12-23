@@ -5,16 +5,13 @@ body {
   min-height: 100vh; min-height: 100svh;
   display: grid; place-items: center; overflow-x: hidden;
   background: var(--pink); color: var(--plum);
-  font: 1.15rem/1.6 "Young Serif", Georgia, serif; text-align: center;
+  font: 1.15rem/1.6 Lora, Georgia, serif; text-align: center;
 }
 #sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 #start { display: grid; justify-items: center; gap: 2rem; padding: 1rem; }
 #globe { width: min(75vw, 45vh, 320px); overflow: visible; position: relative; z-index: 1; }
-.shake { animation: shake .45s ease-in-out 3; }
-@keyframes shake {
-  25% { transform: rotate(-9deg) translateX(-8px); }
-  75% { transform: rotate(9deg) translateX(8px); }
-}
+#globe { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+#hint { display: grid; justify-items: center; gap: 1rem; }
 button {
   font: inherit; color: var(--snow); background: var(--plum);
   border: 0; border-radius: 99px; padding: .8rem 1.8rem; cursor: pointer;
