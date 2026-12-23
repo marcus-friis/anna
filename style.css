@@ -25,8 +25,19 @@ button:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
 #gift > * { animation: appear 1.2s ease both; }
 #gift > :nth-child(2) { animation-delay: .7s; }
 #gift > :nth-child(3) { animation-delay: 1.4s; }
-#gift > :nth-child(4) { animation: rise 1.6s 2.1s cubic-bezier(.2,.8,.2,1) both; }
+#gift > :nth-child(4) { animation-delay: 2.1s; }
+#gift > :nth-child(5) { animation: rise 1.6s 2.8s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(40%); } }
+#spa { width: min(100%, 320px); flex: none; margin-top: 1.5rem; }
+.bob { animation: bob 4s ease-in-out infinite; }
+.late { animation-delay: -2s; }
+@keyframes bob { 50% { translate: 0 5px; } }
+.steam path { opacity: 0; animation: steam 4.5s ease-in-out infinite; }
+.steam path:nth-child(2) { animation-delay: 1.5s; }
+.steam path:nth-child(3) { animation-delay: 3s; }
+@keyframes steam { from { translate: 0 15px; } 50% { opacity: .8; } to { translate: 0 -25px; opacity: 0; } }
+.heart { animation: float 4s ease-in infinite; opacity: 0; }
+@keyframes float { 30% { opacity: 1; } to { translate: 0 -110px; opacity: 0; } }
 @keyframes appear { from { opacity: 0; transform: translateY(12px); } }
 h1 { font-size: clamp(1.8rem, 7vw, 2.8rem); font-weight: 400; line-height: 1.25; outline: 0; }
 figure { position: relative; width: 100vw; margin-top: auto; align-self: center; display: grid; justify-items: center; overflow: hidden; }
