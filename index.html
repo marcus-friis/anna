@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Til Anna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main id="start">
+    <svg id="globe" viewBox="0 0 300 360" role="img" aria-label="Snekugle med et hotel ved havet">
+      <defs><clipPath id="glass"><circle cx="150" cy="150" r="135"/></clipPath></defs>
+      <g clip-path="url(#glass)">
+        <rect width="300" height="300" fill="#f7cfd8"/>
+        <circle cx="220" cy="80" r="22" fill="#fff6ee"/>
+        <rect y="190" width="300" height="110" fill="#b9879f"/>
+        <path d="M30 210h50M200 222h60M110 205h30" stroke="#f7cfd8" stroke-width="3" stroke-linecap="round"/>
+        <path d="M0 245Q90 215 170 240T300 232V300H0Z" fill="#fffafb"/>
+        <g fill="#fffafb">
+          <rect x="78" y="165" width="144" height="70"/>
+          <rect x="125" y="145" width="50" height="30"/>
+        </g>
+        <path d="M72 167h55v-9H82ZM173 167h55l-10-9h-45ZM119 147l31-22 31 22Z" fill="#6b2340"/>
+        <path stroke="#f0a94b" stroke-width="9" stroke-dasharray="8 11" d="M88 182h125M88 204h125M132 160h40"/>
+        <rect x="142" y="215" width="16" height="20" rx="8" fill="#6b2340"/>
+        <g id="flakes" fill="#fff"></g>
+      </g>
+      <circle cx="150" cy="150" r="135" fill="none" stroke="#fff" stroke-width="5"/>
+      <path d="M45 120Q60 55 125 35" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+      <path d="M72 262h156l22 70H50Z" fill="#6b2340"/>
+      <path d="M150 315c-30-18-15-36 0-22 15-14 30 4 0 22Z" fill="#f7cfd8"/>
+    </svg>
+    <button id="open">Ryst snekuglen</button>
+  </main>
+
+  <section id="gift" hidden>
+    <h1 tabindex="-1">Ho ho ho<br>glædelig jul kære Anna!</h1>
+    <figure>
+      <img src="photo.jpg" alt="Os to" onerror="this.parentElement.hidden = true">
+    </figure>
+    <p>Du skal på spaophold med overnatning på<br><strong>Marienlyst Strandhotel</strong></p>
+    <p class="sign">Kærlig hilsen<br>Marcus ♥</p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
