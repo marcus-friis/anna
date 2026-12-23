@@ -62,6 +62,7 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
 function ask() {
   $('#start').hidden = true;
   $('#quiz').hidden = false;
+  setTimeout(() => { $('#oldfont').hidden = false; }, 20000);
   scrollTo(0, 0);
 }
 
@@ -191,4 +192,9 @@ $('#quiz form').addEventListener('submit', async e => {
   reveal();
   await veil.animate({ opacity: [1, 0] }, { duration: 900, fill: 'forwards' }).finished;
   veil.remove();
+});
+
+$('#oldfont').addEventListener('click', e => {
+  document.body.classList.add('old-font');
+  e.currentTarget.hidden = true;
 });

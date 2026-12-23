@@ -5,7 +5,7 @@ body {
   min-height: 100vh; min-height: 100svh;
   display: grid; place-items: center; overflow-x: hidden;
   background: var(--pink); color: var(--plum);
-  font: 1.15rem/1.6 Lora, Georgia, serif; text-align: center;
+  font: 500 1.05rem/1.7 Comfortaa, system-ui, sans-serif; text-align: center;
 }
 #sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 #start { display: grid; justify-items: center; gap: 2rem; padding: 1rem; }
@@ -39,7 +39,7 @@ button:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
 .heart { animation: float 4s ease-in infinite; opacity: 0; }
 @keyframes float { 30% { opacity: 1; } to { translate: 0 -110px; opacity: 0; } }
 @keyframes appear { from { opacity: 0; transform: translateY(12px); } }
-h1 { font-size: clamp(1.8rem, 7vw, 2.8rem); font-weight: 400; line-height: 1.25; outline: 0; }
+h1 { font-size: clamp(1.8rem, 7vw, 2.8rem); font-family: Pacifico, cursive; font-weight: 400; line-height: 1.6; outline: 0; }
 figure { position: relative; width: 100vw; margin-top: auto; align-self: center; display: grid; justify-items: center; overflow: hidden; }
 figure img {
   display: block; width: min(100%, 440px); height: auto; padding-top: 1.5rem;
@@ -47,10 +47,10 @@ figure img {
   mask-image: linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000);
 }
 figure svg { position: absolute; bottom: -1px; left: 0; width: 100%; height: 70px; }
-.sign { font: 600 2rem/1.1 Caveat, cursive; margin-top: 2rem; }
+.sign { font: 400 1.7rem/1.6 Pacifico, cursive; margin-top: 2rem; }
 #quiz { width: 100%; max-width: 24rem; padding: 1.5rem; animation: appear 1s ease both; }
 #quiz form { display: grid; justify-items: center; gap: 1.2rem; }
-label { font-size: 1.6rem; line-height: 1.4; }
+label { font: 400 1.6rem/1.7 Pacifico, cursive; }
 input {
   font: inherit; color: var(--plum); background: var(--snow); width: 100%; text-align: center;
   border: 2px solid transparent; border-radius: 99px; padding: .7rem 1.2rem;
@@ -61,4 +61,8 @@ input:focus { outline: 0; border-color: var(--plum); }
   position: fixed; top: calc(env(safe-area-inset-top, 0px) + .75rem); right: .75rem; z-index: 4;
   font-size: .8rem; padding: .3rem .8rem; background: var(--snow); color: var(--plum);
 }
+#oldfont { font-size: .85rem; background: var(--snow); color: var(--plum); animation: appear 1s ease both; }
+body.old-font { font-family: Lora, Georgia, serif; }
+.old-font h1, .old-font label { font-family: Lora, Georgia, serif; }
+.old-font .sign { font: 600 2rem/1.1 Caveat, cursive; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
