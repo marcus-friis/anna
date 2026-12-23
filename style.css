@@ -18,15 +18,23 @@ button {
 }
 button:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
 #veil { position: fixed; inset: 0; background: var(--snow); z-index: 2; pointer-events: none; }
-#gift { padding: 3rem 1.25rem; max-width: 34rem; }
+#gift {
+  width: 100%; min-height: 100vh; min-height: 100svh; padding: 3rem 1.25rem 0;
+  display: flex; flex-direction: column; align-items: center;
+}
 #gift > * { animation: appear 1.2s ease both; }
 #gift > :nth-child(2) { animation-delay: .7s; }
 #gift > :nth-child(3) { animation-delay: 1.4s; }
-#gift > :nth-child(4) { animation-delay: 2.1s; }
+#gift > :nth-child(4) { animation: rise 1.6s 2.1s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(40%); } }
 @keyframes appear { from { opacity: 0; transform: translateY(12px); } }
 h1 { font-size: clamp(1.8rem, 7vw, 2.8rem); font-weight: 400; line-height: 1.25; outline: 0; }
-figure { width: min(100%, 300px); margin: 2rem auto; padding: 10px 10px 36px; background: #fff; rotate: -2.5deg; box-shadow: 0 12px 30px #6b234030; }
-img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
-h1 + figure[hidden] + p { margin-top: 2rem; }
+figure { position: relative; width: 100vw; margin-top: auto; align-self: center; display: grid; justify-items: center; overflow: hidden; }
+figure img {
+  display: block; width: min(100%, 440px); height: auto; padding-top: 1.5rem;
+  -webkit-mask-image: linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000);
+  mask-image: linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000);
+}
+figure svg { position: absolute; bottom: -1px; left: 0; width: 100%; height: 70px; }
 .sign { font: 600 2rem/1.1 Caveat, cursive; margin-top: 2rem; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
