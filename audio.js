@@ -73,7 +73,7 @@ const sound = (() => {
 })();
 
 // Browsers only allow sound after a tap or key press
-['click', 'pointerup', 'keydown'].forEach(type => addEventListener(type, () => sound.start()));
+['click', 'pointerup', 'touchend', 'keydown'].forEach(type => addEventListener(type, () => sound.start()));
 document.addEventListener('visibilitychange', () => document.hidden ? sound.pause() : sound.resume());
 document.querySelector('#mute').addEventListener('click', e => {
   const off = sound.toggle();

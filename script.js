@@ -98,18 +98,26 @@ function motion(e) {
   last = { x: a.x, y: a.y, z: a.z };
 }
 
-// The first button starts the sound. iPhones also need it to allow motion access.
-const needsPermission = !!window.DeviceMotionEvent?.requestPermission;
-if (!needsPermission) addEventListener('devicemotion', motion);
-
-$('#allow').addEventListener('click', async e => {
-  e.currentTarget.hidden = true;
-  sound.start();
-  if (!needsPermission) return;
-  const answer = await DeviceMotionEvent.requestPermission().catch(() => 'denied');
-  if (answer === 'granted') addEventListener('devicemotion', motion);
-  else $('#hint p').textContent = 'Træk snekuglen frem og tilbage';
-});
+// iPhones need a tap before they allow motion access, so ask on the first one
+if (window.DeviceMotionEvent?.requestPermission) {
+  let asking = false;
+  const askMotion = async () => {
+    if (asking || opened) return;
+    asking = true;
+    try {
+      const answer = await DeviceMotionEvent.requestPermission();
+      if (answer === 'granted') addEventListener('devicemotion', motion);
+      removeEventListener('touchend', askMotion);
+      removeEventListener('click', askMotion);
+    } catch {
+      asking = false; // not counted as a tap, try again on the next one
+    }
+  };
+  addEventListener('touchend', askMotion);
+  addEventListener('click', askMotion);
+} else {
+  addEventListener('devicemotion', motion);
+}
 
 // 2. Fallback: drag the globe back and forth
 let drag;

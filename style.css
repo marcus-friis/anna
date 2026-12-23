@@ -65,4 +65,7 @@ input:focus { outline: 0; border-color: var(--plum); }
 body.old-font { font-family: Lora, Georgia, serif; }
 .old-font h1, .old-font label { font-family: Lora, Georgia, serif; }
 .old-font .sign { font: 600 2rem/1.1 Caveat, cursive; }
+.present { font-size: 1.15rem; line-height: 2; text-wrap: balance; }
+.present strong { font: 400 1.4rem Pacifico, cursive; color: #a3264f; }
+.old-font .present strong { font-family: Lora, Georgia, serif; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
