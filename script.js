@@ -59,8 +59,14 @@ globeSnow(0);
 // Shake, zoom into the globe, reveal
 const wait = ms => new Promise(done => setTimeout(done, ms));
 
-function reveal() {
+function ask() {
   $('#start').hidden = true;
+  $('#quiz').hidden = false;
+  scrollTo(0, 0);
+}
+
+function reveal() {
+  $('#quiz').hidden = true;
   $('#gift').hidden = false;
   scrollTo(0, 0);
   $('h1').focus({ preventScroll: true });
@@ -133,7 +139,7 @@ async function openGift() {
   opened = true;
   removeEventListener('devicemotion', motion);
   release();
-  if (calm) return reveal();
+  if (calm) return ask();
 
   wild = 1;
   $('#hint').style.visibility = 'hidden';
@@ -154,7 +160,33 @@ async function openGift() {
   veil.id = 'veil';
   await veil.animate({ opacity: [0, 1] }, { duration: 700, delay: 1500, fill: 'both' }).finished;
   zoom.cancel();
-  reveal();
+  ask();
   await veil.animate({ opacity: [1, 0] }, { duration: 900, fill: 'forwards' }).finished;
   veil.remove();
 }
+
+// The question between the globe and the gift
+let solved = false;
+$('#quiz form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (solved) return;
+  const input = $('#answer');
+  const answer = input.value.trim().toLowerCase();
+
+  if (answer !== 'anna' && answer !== 'анна') {
+    $('#wrong').textContent = 'Ikke helt. Prøv igen ♥';
+    if (!calm) input.animate({ translate: ['0', '-8px', '8px', '-5px', '0'] }, 350);
+    input.select();
+    return;
+  }
+
+  solved = true;
+  input.blur();
+  if (calm) return reveal();
+  const veil = document.body.appendChild(document.createElement('div'));
+  veil.id = 'veil';
+  await veil.animate({ opacity: [0, 1] }, { duration: 600, fill: 'both' }).finished;
+  reveal();
+  await veil.animate({ opacity: [1, 0] }, { duration: 900, fill: 'forwards' }).finished;
+  veil.remove();
+});
