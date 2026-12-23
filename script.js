@@ -82,6 +82,7 @@ function shake() {
   if (now - lastShake > 2000) shakes = 0; // start over after a long pause
   lastShake = now;
   wild = Math.min(1, wild + .35);
+  sound.bell();
   navigator.vibrate?.(30);
   if (!calm) globe.animate({ rotate: ['0deg', shakes % 2 ? '7deg' : '-7deg', '0deg'] }, 220);
   if (++shakes >= needed) openGift();
@@ -96,19 +97,18 @@ function motion(e) {
   last = { x: a.x, y: a.y, z: a.z };
 }
 
-// iPhones only allow motion access after a tap
-if (window.DeviceMotionEvent?.requestPermission) {
-  const allow = $('#allow');
-  allow.hidden = false;
-  allow.addEventListener('click', async () => {
-    const answer = await DeviceMotionEvent.requestPermission().catch(() => 'denied');
-    allow.hidden = true;
-    if (answer === 'granted') addEventListener('devicemotion', motion);
-    else $('#hint p').textContent = 'Træk snekuglen frem og tilbage';
-  });
-} else {
-  addEventListener('devicemotion', motion);
-}
+// The first button starts the sound. iPhones also need it to allow motion access.
+const needsPermission = !!window.DeviceMotionEvent?.requestPermission;
+if (!needsPermission) addEventListener('devicemotion', motion);
+
+$('#allow').addEventListener('click', async e => {
+  e.currentTarget.hidden = true;
+  sound.start();
+  if (!needsPermission) return;
+  const answer = await DeviceMotionEvent.requestPermission().catch(() => 'denied');
+  if (answer === 'granted') addEventListener('devicemotion', motion);
+  else $('#hint p').textContent = 'Træk snekuglen frem og tilbage';
+});
 
 // 2. Fallback: drag the globe back and forth
 let drag;
@@ -174,6 +174,7 @@ $('#quiz form').addEventListener('submit', async e => {
   const answer = input.value.trim().toLowerCase();
 
   if (answer !== 'anna' && answer !== 'анна') {
+    sound.wrong();
     $('#wrong').textContent = 'Ikke helt. Prøv igen ♥';
     if (!calm) input.animate({ translate: ['0', '-8px', '8px', '-5px', '0'] }, 350);
     input.select();
@@ -181,6 +182,7 @@ $('#quiz form').addEventListener('submit', async e => {
   }
 
   solved = true;
+  sound.right();
   input.blur();
   if (calm) return reveal();
   const veil = document.body.appendChild(document.createElement('div'));

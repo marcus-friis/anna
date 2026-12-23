@@ -57,4 +57,8 @@ input {
 }
 input:focus { outline: 0; border-color: var(--plum); }
 #wrong { min-height: 1.6em; }
+#mute {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + .75rem); right: .75rem; z-index: 4;
+  font-size: .8rem; padding: .3rem .8rem; background: var(--snow); color: var(--plum);
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
